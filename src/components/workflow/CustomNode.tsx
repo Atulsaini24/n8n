@@ -2,7 +2,7 @@ import { Handle, Position } from '@xyflow/react';
 import { 
   Bot, Zap, Globe, MessageSquare, Loader2, CheckCircle2, XCircle, 
   Slack, Clock, Mail, FileSpreadsheet, Play, Sparkles, Link, 
-  Database, Cpu, ExternalLink, Coins, Info
+  Database, Cpu, ExternalLink, Coins, Info, Share2, Instagram, Twitter
 } from 'lucide-react'; 
 import { cn } from '@/lib/utils';
 
@@ -27,6 +27,7 @@ const getIcon = (type: string) => {
   if (t.includes('sched') || t.includes('cron')) return { icon: Clock, color: 'text-yellow-400', bg: 'bg-yellow-500/10', border: 'border-yellow-500/30', theme: 'yellow', glow: 'shadow-yellow-500/20' };
   if (t.includes('trigger')) return { icon: Play, color: 'text-cyan-400', bg: 'bg-cyan-500/10', border: 'border-cyan-500/30', theme: 'cyan', glow: 'shadow-cyan-500/20' };
   if (t.includes('transform')) return { icon: Cpu, color: 'text-rose-400', bg: 'bg-rose-500/10', border: 'border-rose-500/30', theme: 'rose', glow: 'shadow-rose-500/20' };
+  if (t.includes('social')) return { icon: Share2, color: 'text-pink-400', bg: 'bg-pink-500/10', border: 'border-pink-500/30', theme: 'pink', glow: 'shadow-pink-500/20' };
   
   return { icon: Zap, color: 'text-neutral-400', bg: 'bg-neutral-800', border: 'border-neutral-700', theme: 'neutral', glow: 'shadow-neutral-500/10' };
 };
@@ -39,6 +40,7 @@ const getCredits = (type: string) => {
     if (t.includes('sheet')) return 2;
     if (t.includes('trigger')) return 0;
     if (t.includes('transform')) return 1;
+    if (t.includes('social')) return 3;
     return 1;
 };
 
@@ -88,6 +90,8 @@ export function CustomNode({ data, selected }: { data: any; selected?: boolean }
         content = { icon: Clock, text: config.cron, color: 'text-yellow-400' };
     } else if (data.type === 'transform' && config.logic) {
         content = { icon: Cpu, text: config.logic, color: 'text-rose-400' };
+    } else if (data.type === 'social' && config.platform) {
+        content = { icon: Share2, text: `Post to ${config.platform}`, color: 'text-pink-400' };
     }
 
     if (!content) return null;

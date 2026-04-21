@@ -62,6 +62,18 @@ export default function TaskMenu() {
         <span className="text-xs font-medium text-neutral-400 group-hover:text-white">AI Agent</span>
       </div>
 
+      {/* SOCIAL POST */}
+      <div 
+        onDragStart={(event) => onDragStart(event, 'social')} 
+        draggable 
+        className="flex flex-col items-center gap-2 p-4 bg-neutral-900 border border-neutral-800 rounded-xl cursor-grab active:cursor-grabbing hover:border-pink-500 hover:bg-neutral-800 transition-all group"
+      >
+        <div className="w-10 h-10 bg-pink-600/20 text-pink-500 rounded-full flex items-center justify-center group-hover:bg-pink-600 group-hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+        </div>
+        <span className="text-xs font-medium text-neutral-400 group-hover:text-white">Social Post</span>
+      </div>
+
       {/* TRANSFORM (NEW) */}
       <div 
         onDragStart={(event) => onDragStart(event, 'transform')} 

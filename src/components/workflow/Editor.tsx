@@ -25,6 +25,7 @@ import TaskMenu from './TaskMenu';
 import SettingsPanel from './SettingsPanel';
 import RunConsole from './RunConsole';
 import AiCoPilot from './AiCoPilot';
+import SocialPreview from './SocialPreview';
 import { cn } from '@/lib/utils';
 
 export type NodeData = {
@@ -509,6 +510,24 @@ function Flow({ initialData, workflowId: initialId }: FlowProps) {
                         }));
                     }}
                 />
+
+                {/* SOCIAL FLOATING PREVIEWS */}
+                {nodes.filter(n => n.data.type === 'social').map(node => (
+                    <div key={node.id} style={{ 
+                        position: 'absolute', 
+                        left: node.position.x + 100, 
+                        top: node.position.y,
+                        transform: 'translate(-50%, -100%)',
+                        zIndex: 100,
+                        pointerEvents: 'none'
+                    }}>
+                        <SocialPreview 
+                            platform={node.data.config?.platform as any || "Twitter"}
+                            content={node.data.config?.template?.replace('{{result}}', edgePayloads[node.id] || "...") || ""}
+                            isVisible={node.data.executionStatus === 'RUNNING' || node.data.executionStatus === 'COMPLETED' || (selectedNode?.id === node.id)}
+                        />
+                    </div>
+                ))}
 
                 {selectedEdge && edgePayloads[selectedEdge.source] && (
                     <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-50 w-[400px] bg-neutral-900/90 backdrop-blur-xl border border-purple-500/50 rounded-xl shadow-[0_0_50px_rgba(168,85,247,0.3)] animate-in slide-in-from-bottom flex flex-col overflow-hidden">

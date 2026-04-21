@@ -279,6 +279,21 @@ export async function POST(req: Request) {
                                     throw new Error("Transformer node is missing logic");
                                 }
                                 break;
+                            case 'social':
+                                // Simulate a professional social media API call
+                                // We add a 2.5s delay so the user can admire the "Holographic Preview"
+                                await new Promise(r => setTimeout(r, 2500));
+                                
+                                const platform = config.platform || "Twitter";
+                                const template = config.template || "Check this out: {{result}}";
+                                const contextData = (inputData as any).result || "Success";
+                                
+                                // Replace variables in template
+                                const finalPost = template.replace('{{result}}', contextData);
+                                
+                                // In a real app, you'd call Twitter/Instagram API here
+                                outputData = { ...outputData, result: finalPost };
+                                break;
                             default:
                                 await new Promise(r => setTimeout(r, 300));
                                 break;

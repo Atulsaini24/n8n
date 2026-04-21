@@ -145,13 +145,48 @@ export default function SettingsPanel({ selectedNode, workflowId, onClose, onUpd
 
             {selectedNode.data.type === 'sheets' && (
                 <div className="space-y-3">
-                    <Label className="text-xs text-neutral-500">Sheet ID</Label>
+                    <Label className="text-xs text-neutral-500">Google Sheet ID</Label>
                     <Input 
                         value={config.sheetId || ''}
                         onChange={(e) => setConfig({ ...config, sheetId: e.target.value })}
-                        placeholder="1BxiMVs0XRA5nFMdKvBd..."
-                        className="bg-neutral-800 border-neutral-700 text-white font-mono text-xs"
+                        placeholder="Paste sheet ID from URL"
+                        className="bg-neutral-800 border-neutral-700 text-white h-9"
                     />
+                </div>
+            )}
+
+            {selectedNode.data.type === 'social' && (
+                <div className="space-y-4">
+                    <Label className="text-xs text-neutral-500 uppercase tracking-widest font-bold">Social Platform</Label>
+                    <div className="grid grid-cols-3 gap-2">
+                        {['Twitter', 'Instagram', 'LinkedIn'].map((p) => (
+                            <Button 
+                                key={p}
+                                variant="outline"
+                                size="sm"
+                                className={cn(
+                                    "h-12 flex flex-col gap-1 bg-neutral-900 border-neutral-800",
+                                    config.platform === p && "border-pink-500 bg-pink-500/10 text-pink-500"
+                                )}
+                                onClick={() => setConfig({ ...config, platform: p })}
+                            >
+                                <span className="text-[10px]">{p}</span>
+                            </Button>
+                        ))}
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label className="text-xs text-neutral-500 uppercase tracking-widest font-bold">Post Template</Label>
+                        <Textarea 
+                            value={config.template || ''}
+                            onChange={(e) => setConfig({ ...config, template: e.target.value })}
+                            placeholder="Check out this new summary: {{result}}"
+                            className="bg-neutral-950 border-neutral-800 text-pink-400 min-h-[100px] font-mono text-xs focus-visible:ring-pink-500"
+                        />
+                        <p className="text-[10px] text-neutral-500 italic">
+                            Use <code className="text-pink-400">{{result}}</code> to inject data.
+                        </p>
+                    </div>
                 </div>
             )}
 
