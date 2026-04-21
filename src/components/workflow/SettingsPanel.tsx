@@ -191,6 +191,56 @@ export default function SettingsPanel({ selectedNode, workflowId, onClose, onUpd
                     </div>
                 </div>
             )}
+
+            {selectedNode.data.type === 'transform' && (
+                <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                        <Label className="text-xs text-neutral-500 uppercase tracking-widest font-bold">Code Capsule</Label>
+                        <span className="text-[10px] bg-rose-500/20 text-rose-400 px-2 py-0.5 rounded border border-rose-500/30">JS Engine</span>
+                    </div>
+                    
+                    <div className="relative group">
+                        <div className="absolute -inset-0.5 bg-gradient-to-r from-rose-500 to-purple-600 rounded-lg blur opacity-20 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+                        <div className="relative bg-neutral-950 rounded-lg overflow-hidden border border-neutral-800">
+                            <div className="flex items-center gap-1.5 px-3 py-2 bg-neutral-900 border-b border-neutral-800">
+                                <div className="w-2 h-2 rounded-full bg-red-500/50" />
+                                <div className="w-2 h-2 rounded-full bg-yellow-500/50" />
+                                <div className="w-2 h-2 rounded-full bg-green-500/50" />
+                                <span className="ml-2 text-[10px] font-mono text-neutral-500 italic">transform.js</span>
+                            </div>
+                            <Textarea 
+                                value={config.logic || ''}
+                                onChange={(e) => setConfig({ ...config, logic: e.target.value })}
+                                placeholder="data.toUpperCase().slice(0, 10)"
+                                className="bg-transparent border-none text-rose-400 min-h-[140px] font-mono text-xs focus-visible:ring-0 resize-none p-4"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="space-y-2">
+                        <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="w-full h-8 bg-neutral-800 border-neutral-700 text-neutral-400 hover:text-white text-[10px] gap-2"
+                            onClick={() => {
+                                try {
+                                    const testFn = new Function('data', `return ${config.logic}`);
+                                    const result = testFn("Test Input");
+                                    alert(`✅ Logic Valid!\nPreview: "${result}"`);
+                                } catch (e: any) {
+                                    alert(`❌ Error: ${e.message}`);
+                                }
+                            }}
+                        >
+                            <Play className="w-3 h-3" /> Test Transformation
+                        </Button>
+                        <p className="text-[10px] text-neutral-500 leading-relaxed italic">
+                            Use the <code className="text-rose-400">data</code> variable. 
+                            Example: <code className="text-neutral-400">data.replace(/[0-9]/g, '')</code>
+                        </p>
+                    </div>
+                </div>
+            )}
         </div>
 
         <Button onClick={handleSave} className="w-full bg-emerald-600 hover:bg-emerald-700">

@@ -62,6 +62,18 @@ export default function TaskMenu() {
         <span className="text-xs font-medium text-neutral-400 group-hover:text-white">AI Agent</span>
       </div>
 
+      {/* TRANSFORM (NEW) */}
+      <div 
+        onDragStart={(event) => onDragStart(event, 'transform')} 
+        draggable 
+        className="flex flex-col items-center gap-2 p-4 bg-neutral-900 border border-neutral-800 rounded-xl cursor-grab active:cursor-grabbing hover:border-rose-500 hover:bg-neutral-800 transition-all group"
+      >
+        <div className="w-10 h-10 bg-rose-600/20 text-rose-500 rounded-full flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+        </div>
+        <span className="text-xs font-medium text-neutral-400 group-hover:text-white">Transformer</span>
+      </div>
+
       {/* EMAIL (NEW) */}
       <div 
         onDragStart={(event) => onDragStart(event, 'email')} 
